@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Verify Certificate</title>
+</head>
+<body>
+<h2>Certificate Verification</h2>
+
+<input type="text" id="certID" placeholder="Enter Certificate ID">
+<button onclick="verifyCert()">Verify</button>
+
+<div id="result"></div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_KEY",
+  authDomain: "YOUR_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_BUCKET",
+  messagingSenderId: "XXXX",
+  appId: "XXXX"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.verifyCert = async function() {
+  const id = document.getElementById("certID").value;
+  const docRef = doc(db, "certificates", id);
+  const docSnap = await getDoc(docRef);
+
+  if (docSnap.exists()) {
+    const data = docSnap.data();
+    document.getElementById("result").innerHTML = `
+      <h3>Certificate Verified ✅</h3>
+      Name: ${data.user}<br>
+      Category: ${data.category}<br>
+      Score: ${data.score}/20<br>
+      Grade: ${data.grade}<br>
+      Date: ${data.date}
+    `;
+  } else {
+    document.getElementById("result").innerHTML =
+      "<h3>Invalid Certificate ❌</h3>";
+  }
+}
+</script>
+
+</body>
+</html>

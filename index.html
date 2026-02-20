@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Modern Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+  <button onclick="logout()" class="logout">Logout</button>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="mobile">
+
+  <!-- Header -->
+  <div class="header">
+    <h2 id="welcome">👋 Hello, Player</h2>
+    <p>Ready to challenge yourself?</p>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search">
+    <input type="text" placeholder="Search quizzes...">
+  </div>
+
+  <!-- Categories -->
+  <div class="cards">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" alt="">
+      <div class="card-content">
+        <h3>General Knowledge</h3>
+      <!--- <button onclick="location.href='quiz.html'">Start</button>-->
+        <button onclick="startQuiz('general')">Start</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d" alt="">
+      <div class="card-content">
+        <h3>Science</h3>
+        <button onclick="startQuiz('science')">Start</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1461360228754-6e81c478b882" alt="">
+      <div class="card-content">
+        <h3>History</h3>
+        <button onclick="startQuiz('history')">Start</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b" alt="">
+      <div class="card-content">
+        <h3>Sports</h3>
+        <button onclick="startQuiz('sports')">Start</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="nav">
+    <div class="nav-item active">🏠</div>
+    <div class="nav-item">📊</div>
+    <div class="nav-item">👤</div>
+  </div>
+  
+
+
+
+
+</div>
+
+
+
+<script>
+  const user = localStorage.getItem("user");
+  
+
+  if (!user) 
+  {
+    window.location.href = "auth.html";
+  } else 
+  {
+    document.getElementById("welcome").innerText = "👋 Hello, " + user;
+  }
+
+  function startQuiz(category) 
+  {
+    localStorage.setItem("category", category);
+    window.location.href = "quiz.html";
+  }
+  function logout() {
+    localStorage.removeItem("user");
+    window.location.href = "auth.html";
+  }
+  
+</script>
+                                                                                                                                                                                                                                                                                                                                 </script>
+
+
+    
+</body>
+</html>
